@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { ShadedBee } from '../components/ShadedBee';
 import { useSwarmStore } from '../store/useSwarmStore';
@@ -89,24 +89,23 @@ export const SplashScreen: React.FC = () => {
 
       {/* Hero Spot Illustration + Copy (Swiggy onboarding layout) */}
       <div className="flex-1 flex flex-col justify-center my-4">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={slide.id}
-            initial={{ opacity: 0, x: 28 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -28 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            onDragEnd={(_, info) => {
-              if (info.offset.x < -40 && slideIdx < SLIDES.length - 1) {
-                setSlideIdx((i) => i + 1);
-              } else if (info.offset.x > 40 && slideIdx > 0) {
-                setSlideIdx((i) => i - 1);
-              }
-            }}
-            className="cursor-grab active:cursor-grabbing select-none"
-          >
+        <motion.div
+          key={slide.id}
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.12}
+          onDragEnd={(_, info) => {
+            if (info.offset.x < -40 && slideIdx < SLIDES.length - 1) {
+              setSlideIdx((i) => i + 1);
+            } else if (info.offset.x > 40 && slideIdx > 0) {
+              setSlideIdx((i) => i - 1);
+            }
+          }}
+          className="cursor-grab active:cursor-grabbing select-none"
+        >
             {/* Large flat-vector spot illustration card */}
             <div
               className="w-full aspect-[4/3.6] rounded-3xl overflow-hidden border mb-6 shadow-sm relative"
@@ -155,8 +154,7 @@ export const SplashScreen: React.FC = () => {
                 {slide.pill}
               </span>
             </div>
-          </motion.div>
-        </AnimatePresence>
+        </motion.div>
       </div>
 
       {/* Bottom Control Deck: Swiggy elongated orange dot stepper + CTA */}
