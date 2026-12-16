@@ -1,0 +1,74 @@
+:root {
+  /* Swiggy DLS inspired brand & semantic tokens */
+  --color-primary: #fc8019;
+  --color-primary-vivid: #ff5200;
+  --color-primary-hover: #e56d0c;
+  --color-primary-soft: #fff3e8;
+  --color-primary-border: #ffd6b3;
+
+  --color-green: #1ba672;
+  --color-green-bright: #22c55e;
+  --color-green-soft: #e6faf1;
+  --color-green-border: #b4ebd4;
+
+  --color-purple: #5134b6;
+  --color-purple-soft: #f2eeff;
+
+  --color-danger: #e23744;
+  --color-danger-soft: #fdecee;
+  --color-warning: #f59e0b;
+
+  --color-veg: #0f8a65;
+  --color-nonveg: #e43b4f;
+
+  /* Swiggy DLS Ink & Wash palette (Light) */
+  --color-bg: #f0f0f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f5f9;
+  --color-surface-elevated: #ffffff;
+  --color-cart-bar: #1c1e2b;
+  --color-cart-bar-text: #ffffff;
+
+  --color-text: #02060c;
+  --color-text-secondary: #676a6d;
+  --color-text-muted: #93959f;
+  --color-border: #e5e6ed;
+  --color-divider: #ececf2;
+
+  --shadow-card: 0 2px 14px rgba(2, 6, 12, 0.05);
+  --shadow-float: 0 10px 30px rgba(2, 6, 12, 0.16);
+
+  --radius-card: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 9999px;
+
+  /* Closest geometric grotesque match to Swiggy's Proxima Nova / Okra & Gilroy */
+  --font-sans: 'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+[data-theme='dark'] {
+  --color-bg: #0b0c10;
+  --color-surface: #14161c;
+  --color-surface-muted: #1d2029;
+  --color-surface-elevated: #232732;
+  --color-cart-bar: #fc8019;
+  --color-cart-bar-text: #ffffff;
+
+  --color-primary-soft: rgba(252, 128, 25, 0.16);
+  --color-primary-border: rgba(252, 128, 25, 0.38);
+  --color-green-soft: rgba(27, 166, 114, 0.16);
+  --color-green-border: rgba(27, 166, 114, 0.36);
+  --color-purple-soft: rgba(81, 52, 182, 0.22);
+  --color-danger-soft: rgba(226, 55, 68, 0.18);
+
+  --color-text: #f4f5f7;
+  --color-text-secondary: #a1a6b3;
+  --color-text-muted: #767b89;
+  --color-border: #252834;
+  --color-divider: #20232e;
+
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.38);
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.58);
+}
