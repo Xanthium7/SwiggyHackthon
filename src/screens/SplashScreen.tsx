@@ -1,32 +1,36 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Flame, PackageCheck, Users } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { ShadedBee } from '../components/ShadedBee';
 import { useSwarmStore } from '../store/useSwarmStore';
 
 const SLIDES = [
   {
     id: 'order-together',
+    stepLabel: '1. Join a Hostel Swarm',
     title: 'Order together',
-    subtitle: 'Join your hostel’s scheduled dinner or lunch swarm before cutoff. Pick from Food Street favourites.',
-    icon: Users,
-    emoji: '🐝🍛',
+    subtitle:
+      'Join your hostel’s scheduled dinner or lunch swarm before cutoff. Pick from Food Street favourites.',
+    image: '/assets/onboard-order-together.jpg',
     pill: 'Batch the delivery, not the food',
   },
   {
     id: 'watch-meter',
+    stepLabel: '2. Unlock Tier Discounts',
     title: 'Watch the meter fill',
-    subtitle: 'As more hostel mates join the 5×5 Hive, delivery fees drop to ₹0 and food discounts climb to 25%.',
-    icon: Flame,
-    emoji: '📉💚',
-    pill: 'Up to ₹115+ saved per meal',
+    subtitle:
+      'As more hostel mates join the Swarm, delivery fees drop to ₹0 and food discounts climb up to 25%.',
+    image: '/assets/onboard-watch-meter.jpg',
+    pill: 'Save up to ₹115+ per meal',
   },
   {
     id: 'collect-bag',
+    stepLabel: '3. Pickup with QR',
     title: 'Collect your own bag',
-    subtitle: 'One rider drops individually labeled bags at your hostel gate. Show QR or OTP — zero bill splitting.',
-    icon: PackageCheck,
-    emoji: '🛍️📱',
+    subtitle:
+      'One rider drops individually labeled bags at your hostel gate. Unlock QR on arrival — zero bill splitting.',
+    image: '/assets/onboard-collect-bag.jpg',
     pill: 'Labeled bags • Hostel gate drop',
   },
 ];
@@ -37,7 +41,6 @@ export const SplashScreen: React.FC = () => {
   const [slideIdx, setSlideIdx] = useState(0);
 
   const slide = SLIDES[slideIdx];
-  const Icon = slide.icon;
 
   const handleGetStarted = () => {
     setHasSeenSplash(true);
@@ -46,24 +49,27 @@ export const SplashScreen: React.FC = () => {
 
   return (
     <div
-      className="min-h-screen flex flex-col justify-between p-5 pb-8"
+      className="min-h-screen flex flex-col justify-between p-5 pb-7"
       style={{ backgroundColor: 'var(--color-surface)' }}
     >
-      {/* Top wordmark (text wordmark + bee, no real Swiggy logo) */}
-      <div className="flex items-center justify-between pt-2">
+      {/* Top Bar: Swiggy Swarm wordmark + discreet Skip */}
+      <div className="flex items-center justify-between pt-1">
         <div className="flex items-center gap-2">
           <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-xl shadow-sm"
-            style={{ backgroundColor: 'var(--color-primary)' }}
+            className="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm"
+            style={{ backgroundColor: 'var(--color-primary-soft)', border: '1px solid var(--color-primary-border)' }}
           >
-            🐝
+            <ShadedBee facing={1} size={28} flapDuration={0.22} />
           </div>
           <div>
-            <span className="text-lg font-extrabold font-display tracking-tight block leading-none" style={{ color: 'var(--color-text)' }}>
+            <span
+              className="text-lg font-extrabold font-display tracking-tight block leading-none"
+              style={{ color: 'var(--color-text)' }}
+            >
               Swiggy <span style={{ color: 'var(--color-primary)' }}>Swarm</span>
             </span>
             <span className="text-[11px] font-semibold" style={{ color: 'var(--color-text-secondary)' }}>
-              Campus Group Batches
+              The bigger the swarm, the smaller the bill
             </span>
           </div>
         </div>
@@ -74,43 +80,22 @@ export const SplashScreen: React.FC = () => {
             setHasSeenSplash(true);
             navigate('/home');
           }}
-          className="text-xs font-bold px-3 py-2 rounded-full min-h-[36px]"
-          style={{
-            backgroundColor: 'var(--color-surface-muted)',
-            color: 'var(--color-text-secondary)',
-          }}
+          className="text-xs font-extrabold px-3 py-2 rounded-full min-h-[36px] transition-opacity hover:opacity-80"
+          style={{ color: 'var(--color-text-secondary)' }}
         >
-          Skip to app
+          Skip
         </button>
       </div>
 
-      {/* Swipeable / interactive card */}
-      <div className="my-6 flex-1 flex flex-col justify-center">
-        <div className="mb-6 text-center">
-          <span
-            className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mb-3"
-            style={{
-              backgroundColor: 'var(--color-primary-soft)',
-              color: 'var(--color-primary)',
-            }}
-          >
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            Student-only Hostel Delivery
-          </span>
-          <h1 className="text-2xl font-extrabold font-display leading-tight" style={{ color: 'var(--color-text)' }}>
-            The bigger the swarm,
-            <br />
-            <span style={{ color: 'var(--color-primary)' }}>the smaller the bill.</span>
-          </h1>
-        </div>
-
+      {/* Hero Spot Illustration + Copy (Swiggy onboarding layout) */}
+      <div className="flex-1 flex flex-col justify-center my-4">
         <AnimatePresence mode="wait">
           <motion.div
             key={slide.id}
-            initial={{ opacity: 0, x: 24 }}
+            initial={{ opacity: 0, x: 28 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -24 }}
-            transition={{ duration: 0.22 }}
+            exit={{ opacity: 0, x: -28 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
             onDragEnd={(_, info) => {
@@ -120,91 +105,119 @@ export const SplashScreen: React.FC = () => {
                 setSlideIdx((i) => i - 1);
               }
             }}
-            className="rounded-3xl p-6 border text-center cursor-grab active:cursor-grabbing"
-            style={{
-              backgroundColor: 'var(--color-surface-muted)',
-              borderColor: 'var(--color-border)',
-              boxShadow: 'var(--shadow-card)',
-            }}
+            className="cursor-grab active:cursor-grabbing select-none"
           >
-            <div className="text-5xl mb-4" aria-hidden="true">
-              {slide.emoji}
-            </div>
+            {/* Large flat-vector spot illustration card */}
             <div
-              className="w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center text-white"
-              style={{ backgroundColor: 'var(--color-primary)' }}
-            >
-              <Icon className="w-5 h-5" />
-            </div>
-            <h2 className="text-xl font-extrabold font-display mb-2" style={{ color: 'var(--color-text)' }}>
-              {slide.title}
-            </h2>
-            <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--color-text-secondary)' }}>
-              {slide.subtitle}
-            </p>
-            <span
-              className="inline-block text-xs font-bold px-3 py-1 rounded-full"
+              className="w-full aspect-[4/3.6] rounded-3xl overflow-hidden border mb-6 shadow-sm relative"
               style={{
-                backgroundColor: 'var(--color-green-soft)',
-                color: 'var(--color-green)',
+                backgroundColor: '#FFF6ED',
+                borderColor: 'var(--color-primary-border)',
               }}
             >
-              {slide.pill}
-            </span>
+              <img
+                src={slide.image}
+                alt={slide.title}
+                className="w-full h-full object-cover"
+              />
+              <span
+                className="absolute top-3 left-3 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs"
+                style={{
+                  backgroundColor: 'rgba(255,255,255,0.92)',
+                  color: '#FC8019',
+                }}
+              >
+                {slide.stepLabel}
+              </span>
+            </div>
+
+            {/* Clean Editorial Copy */}
+            <div className="text-center px-2">
+              <h1
+                className="text-2xl font-extrabold font-display tracking-tight mb-2"
+                style={{ color: 'var(--color-text)' }}
+              >
+                {slide.title}
+              </h1>
+              <p
+                className="text-sm leading-relaxed mb-3.5 max-w-[320px] mx-auto"
+                style={{ color: 'var(--color-text-secondary)' }}
+              >
+                {slide.subtitle}
+              </p>
+              <span
+                className="inline-block text-[11px] font-extrabold px-3 py-1 rounded-full"
+                style={{
+                  backgroundColor: 'var(--color-green-soft)',
+                  color: 'var(--color-green)',
+                }}
+              >
+                {slide.pill}
+              </span>
+            </div>
           </motion.div>
         </AnimatePresence>
-
-        {/* Dots + Prev/Next */}
-        <div className="flex items-center justify-center gap-2 mt-5">
-          {SLIDES.map((s, idx) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => setSlideIdx(idx)}
-              aria-label={`View slide ${idx + 1}: ${s.title}`}
-              className="h-2.5 rounded-full transition-all min-w-[10px]"
-              style={{
-                width: idx === slideIdx ? 28 : 10,
-                backgroundColor:
-                  idx === slideIdx ? 'var(--color-primary)' : 'var(--color-border)',
-              }}
-            />
-          ))}
-        </div>
       </div>
 
-      {/* Bottom CTAs */}
-      <div className="space-y-2.5">
-        {slideIdx < SLIDES.length - 1 ? (
-          <button
-            type="button"
-            onClick={() => setSlideIdx((i) => i + 1)}
-            className="w-full py-3.5 px-5 rounded-xl font-extrabold text-base text-white flex items-center justify-center gap-2 active:scale-[0.98] transition-transform min-h-[48px]"
-            style={{ backgroundColor: 'var(--color-primary)' }}
-          >
-            Next
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        ) : (
+      {/* Bottom Control Deck: Swiggy elongated orange dot stepper + CTA */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-center gap-2" role="tablist" aria-label="Onboarding steps">
+          {SLIDES.map((s, idx) => {
+            const isActive = idx === slideIdx;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setSlideIdx(idx)}
+                aria-label={`Step ${idx + 1}: ${s.title}`}
+                className="h-2 rounded-full transition-all duration-300"
+                style={{
+                  width: isActive ? 26 : 8,
+                  backgroundColor: isActive ? '#FC8019' : 'var(--color-border)',
+                }}
+              />
+            );
+          })}
+        </div>
+
+        <div className="space-y-2">
+          {slideIdx < SLIDES.length - 1 ? (
+            <button
+              type="button"
+              onClick={() => setSlideIdx((i) => i + 1)}
+              className="w-full py-3.5 px-5 rounded-xl font-extrabold text-base text-white flex items-center justify-center gap-2 active:scale-[0.98] transition-transform min-h-[50px] shadow-md"
+              style={{
+                background: 'linear-gradient(90deg, #FC8019 0%, #FF5200 100%)',
+              }}
+            >
+              Next
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleGetStarted}
+              className="w-full py-3.5 px-5 rounded-xl font-extrabold text-base text-white flex items-center justify-center gap-2 active:scale-[0.98] transition-transform min-h-[50px] shadow-md"
+              style={{
+                background: 'linear-gradient(90deg, #FC8019 0%, #FF5200 100%)',
+              }}
+            >
+              Get Started
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
+
           <button
             type="button"
             onClick={handleGetStarted}
-            className="w-full py-3.5 px-5 rounded-xl font-extrabold text-base text-white flex items-center justify-center gap-2 active:scale-[0.98] transition-transform min-h-[48px]"
-            style={{ backgroundColor: 'var(--color-primary)' }}
+            className="w-full py-2 text-xs font-bold min-h-[38px]"
+            style={{ color: 'var(--color-text-secondary)' }}
           >
-            Get started
-            <ArrowRight className="w-4 h-4" />
+            {student.verified ? 'Continue as Verified Student →' : 'Verify student ID (.edu / .ac.in) →'}
           </button>
-        )}
-
-        <button
-          type="button"
-          onClick={handleGetStarted}
-          className="w-full py-2.5 text-xs font-bold min-h-[40px]"
-          style={{ color: 'var(--color-text-secondary)' }}
-        >
-          {student.verified ? 'Continue as Verified Student →' : 'Verify student ID (.edu / .ac.in) →'}
-        </button>
+        </div>
       </div>
     </div>
   );
